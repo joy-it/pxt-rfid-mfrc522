@@ -516,6 +516,20 @@ namespace MFRC522 {
   }
 
   /*
+   * Function to try writing Data to card without waiting for a card to be presented
+   * In case the write was successful 1, otherwise 0 is returned
+   */
+  //% block="Write Data once %text"
+  //% text
+  //% weight=85
+  export function writeOnce (text: string) {
+      let id = writeToCard(text)
+      if (id != undefined)
+          return 1
+      return 0
+  }
+
+  /*
    * TUrn off antenna
    */
   //% block="Turn off antenna"
